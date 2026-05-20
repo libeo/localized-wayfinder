@@ -391,6 +391,7 @@ class GenerateCommand extends Command
     private function writeNamedLocalizedMethodExport(Collection $routes, string $path): void
     {
         $route = $routes->first();
+        $method = $route->namedMethod();
         $this->appendContent($path, $this->view->make('wayfinder::localized-method', [
             'controller' => $route->controller(),
             'method' => $route->namedMethod(),
@@ -403,7 +404,8 @@ class GenerateCommand extends Command
             'verbs' => $route->verbs(),
             'uris' => $routes->mapWithKeys(fn(Route $r) => [$r->getRouteLocale() => $r->uri()]),
             'withForm' => $this->option('with-form') ?? false,
-        ]));
+            ...$this->safeParamNames($method),
+        ])->render());
     }
 
     private function writeBarrelFiles(array|Collection $children, string $parent): void
