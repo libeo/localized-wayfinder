@@ -1,5 +1,8 @@
 import { expect, it } from "vitest";
-import { index } from "../workbench/resources/js/actions/App/Http/Controllers/PostController";
+import {
+    index,
+    show,
+} from "../workbench/resources/js/actions/App/Http/Controllers/PostController";
 
 it("can convert basic params", () => {
     expect(
@@ -87,7 +90,7 @@ it("can integrate basic params with existing window params", () => {
             },
         }),
     ).toEqual({
-        url: "/posts?foo=bar&bar=no&also=yes",
+        url: "/posts?foo=bar&also=yes&bar=no",
         method: "get",
     });
 });
@@ -154,6 +157,141 @@ it("can delete existing params via undefined", () => {
     });
 });
 
+it("replaces an existing scalar param when merging an array param", () => {
+    window.location.search = "?foo=bar&status=active";
+
+    expect(
+        index({
+            mergeQuery: {
+                foo: ["qux", "baz"],
+            },
+        }),
+    ).toEqual({
+        url: "/posts?status=active&foo%5B%5D=qux&foo%5B%5D=baz",
+        method: "get",
+    });
+});
+
+it("replaces an existing scalar param when merging an object param", () => {
+    window.location.search = "?foo=bar&status=active";
+
+    expect(
+        index({
+            mergeQuery: {
+                foo: { role: "admin" },
+            },
+        }),
+    ).toEqual({
+        url: "/posts?status=active&foo%5Brole%5D=admin",
+        method: "get",
+    });
+});
+
+it("replaces an existing array param when merging a scalar param", () => {
+    window.location.search = "?foo[]=bar&foo[]=baz&status=active";
+
+    expect(
+        index({
+            mergeQuery: {
+                foo: "qux",
+            },
+        }),
+    ).toEqual({
+        url: "/posts?status=active&foo=qux",
+        method: "get",
+    });
+});
+
+it("can delete existing array params via null", () => {
+    window.location.search = "?foo[]=bar&foo[]=baz&status=active";
+
+    expect(
+        index({
+            mergeQuery: {
+                foo: null,
+            },
+        }),
+    ).toEqual({
+        url: "/posts?status=active",
+        method: "get",
+    });
+});
+
+it("can delete existing nested params via null", () => {
+    window.location.search = "?foo[role]=admin&foo[team]=ops&status=active";
+
+    expect(
+        index({
+            mergeQuery: {
+                foo: null,
+            },
+        }),
+    ).toEqual({
+        url: "/posts?status=active",
+        method: "get",
+    });
+});
+
+it("replaces an existing array param when merging an object param", () => {
+    window.location.search = "?foo[]=bar&foo[]=baz&status=active";
+
+    expect(
+        index({
+            mergeQuery: {
+                foo: { role: "admin" },
+            },
+        }),
+    ).toEqual({
+        url: "/posts?status=active&foo%5Brole%5D=admin",
+        method: "get",
+    });
+});
+
+it("replaces an existing object param when merging an array param", () => {
+    window.location.search = "?foo[role]=admin&foo[team]=ops&status=active";
+
+    expect(
+        index({
+            mergeQuery: {
+                foo: ["qux", "baz"],
+            },
+        }),
+    ).toEqual({
+        url: "/posts?status=active&foo%5B%5D=qux&foo%5B%5D=baz",
+        method: "get",
+    });
+});
+
+it("does not clobber params that share a prefix with the merged key", () => {
+    window.location.search = "?foo=bar&foobar=keep&foo_baz=keep";
+
+    expect(
+        index({
+            mergeQuery: {
+                foo: null,
+            },
+        }),
+    ).toEqual({
+        url: "/posts?foobar=keep&foo_baz=keep",
+        method: "get",
+    });
+});
+
+it("clears deeply nested params when merging a scalar", () => {
+    window.location.search = "?foo[a][b]=x&foo[a][c]=y&status=active";
+
+    expect(
+        index({
+            mergeQuery: {
+                foo: "scalar",
+            },
+        }),
+    ).toEqual({
+        url: "/posts?status=active&foo=scalar",
+        method: "get",
+    });
+});
+
 it("can merge with the form method", () => {
     window.location.search = "?foo=bar&bar=baz";
 
@@ -164,12 +302,35 @@ it("can merge with the form method", () => {
             },
         }),
     ).toEqual({
-        action: "/posts?foo=sure&bar=baz&_method=HEAD",
+        action: "/posts?bar=baz&_method=HEAD&foo=sure",
         method: "get",
     });
 });
 
-it("ignores nested object values with unallowed types", () => {
+it("can pass nested query parameters", () => {
+    expect(
+        show(
+            { post: 1 },
+            {
+                query: {
+                    search: "Hello World",
+                    filters: {
+                        users: ["james", "michael", "john"],
+                        attributes: {
+                            visible: true,
+                            status: "example",
+                        },
+                    },
+                },
+            },
+        ),
+    ).toEqual({
+        url: "/posts/1?search=Hello+World&filters%5Busers%5D%5B%5D=james&filters%5Busers%5D%5B%5D=michael&filters%5Busers%5D%5B%5D=john&filters%5Battributes%5D%5Bvisible%5D=1&filters%5Battributes%5D%5Bstatus%5D=example",
+        method: "get",
+    });
+});
+
+it("replaces existing scalar params when merging nested object values", () => {
     window.location.search = "?parent=og";
 
     const query = (): {
@@ -178,17 +339,17 @@ it("ignores nested object values with unallowed types", () => {
         boolean: boolean;
     } => {
         const obj = {
-            string: 'string',
+            string: "string",
             number: 5,
             boolean: true,
             undefined: undefined,
             null: null,
             array: [],
             object: {},
-        }
+        };
 
-        return obj
-    }
+        return obj;
+    };
 
     expect(
         index.form.head({
@@ -197,7 +358,7 @@ it("ignores nested object values with unallowed types", () => {
             },
         }),
     ).toEqual({
-        action: "/posts?parent=og&_method=HEAD&parent%5Bstring%5D=string&parent%5Bnumber%5D=5&parent%5Bboolean%5D=1",
+        action: "/posts?_method=HEAD&parent%5Bstring%5D=string&parent%5Bnumber%5D=5&parent%5Bboolean%5D=1",
         method: "get",
     });
 });

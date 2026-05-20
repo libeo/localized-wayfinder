@@ -2,7 +2,109 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased](https://github.com/laravel/wayfinder/compare/v0.1.12...main)
+## [Unreleased](https://github.com/laravel/wayfinder/compare/v0.1.20...main)
+
+## [v0.1.20](https://github.com/laravel/wayfinder/compare/v0.1.19...v0.1.20) - 2026-05-12
+
+### What's Changed
+
+* Bump happy-dom minimum to 20.8.9 by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/wayfinder/pull/252
+
+**Full Changelog**: https://github.com/laravel/wayfinder/compare/v0.1.19...v0.1.20
+
+## [v0.1.19](https://github.com/laravel/wayfinder/compare/v0.1.18...v0.1.19) - 2026-05-12
+
+### What's Changed
+
+* Clarify behavior when multiple routes share an action by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/wayfinder/pull/251
+
+**Full Changelog**: https://github.com/laravel/wayfinder/compare/v0.1.18...v0.1.19
+
+## [v0.1.18](https://github.com/laravel/wayfinder/compare/v0.1.17...v0.1.18) - 2026-05-08
+
+### What's Changed
+
+* Stop generated files from briefly existing without their imports by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/wayfinder/pull/247
+
+**Full Changelog**: https://github.com/laravel/wayfinder/compare/v0.1.17...v0.1.18
+
+## [v0.1.17](https://github.com/laravel/wayfinder/compare/v0.1.16...v0.1.17) - 2026-05-05
+
+### What's Changed
+
+* Replace query parameter families when merging query params by [@utsavsomaiya](https://github.com/utsavsomaiya) in https://github.com/laravel/wayfinder/pull/218
+* Preserve functional URL defaults when adding runtime defaults by [@utsavsomaiya](https://github.com/utsavsomaiya) in https://github.com/laravel/wayfinder/pull/217
+
+**Full Changelog**: https://github.com/laravel/wayfinder/compare/v0.1.16...v0.1.17
+
+## [v0.1.16](https://github.com/laravel/wayfinder/compare/v0.1.15...v0.1.16) - 2026-04-07
+
+### What's Changed
+
+* Respect `APP_URL` base path and port in generated URLs by [@utsavsomaiya](https://github.com/utsavsomaiya) in https://github.com/laravel/wayfinder/pull/186
+* Handle falsy optional route parameter values by [@utsavsomaiya](https://github.com/utsavsomaiya) in https://github.com/laravel/wayfinder/pull/185
+* Avoid arg collision for methods with the same name by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/wayfinder/pull/215
+* Fix model binding key resolution for camelCase route parameters by [@utsavsomaiya](https://github.com/utsavsomaiya) in https://github.com/laravel/wayfinder/pull/183
+
+### New Contributors
+
+* [@utsavsomaiya](https://github.com/utsavsomaiya) made their first contribution in https://github.com/laravel/wayfinder/pull/186
+
+**Full Changelog**: https://github.com/laravel/wayfinder/compare/v0.1.15...v0.1.16
+
+## [v0.1.15](https://github.com/laravel/wayfinder/compare/v0.1.14...v0.1.15) - 2026-03-25
+
+### What's Changed
+
+* Add Boost Guidelines & Skills by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/wayfinder/pull/172
+* fix: eagerly render blade views to prevent crash by [@y-l-g](https://github.com/y-l-g) in https://github.com/laravel/wayfinder/pull/177
+* Makes imports consistent by [@nunomaduro](https://github.com/nunomaduro) in https://github.com/laravel/wayfinder/pull/192
+* Revert `minimum-stability` to `stable` by [@pascalbaljet](https://github.com/pascalbaljet) in https://github.com/laravel/wayfinder/pull/203
+* Remove redundant "When to Apply" section from skill body by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/wayfinder/pull/198
+* Improve wayfinder skill description and simplify core guideline by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/wayfinder/pull/207
+
+### New Contributors
+
+* [@pushpak1300](https://github.com/pushpak1300) made their first contribution in https://github.com/laravel/wayfinder/pull/172
+* [@y-l-g](https://github.com/y-l-g) made their first contribution in https://github.com/laravel/wayfinder/pull/177
+* [@nunomaduro](https://github.com/nunomaduro) made their first contribution in https://github.com/laravel/wayfinder/pull/192
+
+**Full Changelog**: https://github.com/laravel/wayfinder/compare/v0.1.14...v0.1.15
+
+## [v0.1.14](https://github.com/laravel/wayfinder/compare/v0.1.13...v0.1.14) - 2026-02-24
+
+### What's Changed
+
+* Add Laravel 13 support by [@WendellAdriel](https://github.com/WendellAdriel) in https://github.com/laravel/wayfinder/pull/179
+
+### New Contributors
+
+* [@WendellAdriel](https://github.com/WendellAdriel) made their first contribution in https://github.com/laravel/wayfinder/pull/179
+
+**Full Changelog**: https://github.com/laravel/wayfinder/compare/v0.1.13...v0.1.14
+
+## [v0.1.13](https://github.com/laravel/wayfinder/compare/v0.1.12...v0.1.13) - 2026-01-12
+
+### What's Changed
+
+* Update README.md by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/wayfinder/pull/129
+* Upgrade `happy-dom` by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/wayfinder/pull/148
+* Upgrade `happy-dom`, again by [@joetannenbaum](https://github.com/joetannenbaum) in https://github.com/laravel/wayfinder/pull/149
+* Fix barrel name collisions for repeated namespace by [@cieplik206](https://github.com/cieplik206) in https://github.com/laravel/wayfinder/pull/127
+* fix(queryParams): Improve TypeScript strict compatibility (follow-up to PR #106) by [@DamienW-dev](https://github.com/DamienW-dev) in https://github.com/laravel/wayfinder/pull/118
+* Replaces invalid JS characters with underscore by [@OutlawPlz](https://github.com/OutlawPlz) in https://github.com/laravel/wayfinder/pull/109
+* Enables dynamic evaluation of url defaults at runtime by [@thaqebon](https://github.com/thaqebon) in https://github.com/laravel/wayfinder/pull/100
+* fix: improve domain method to handle forcedRoot and return cleaned URL by [@mrfade](https://github.com/mrfade) in https://github.com/laravel/wayfinder/pull/105
+
+### New Contributors
+
+* [@cieplik206](https://github.com/cieplik206) made their first contribution in https://github.com/laravel/wayfinder/pull/127
+* [@DamienW-dev](https://github.com/DamienW-dev) made their first contribution in https://github.com/laravel/wayfinder/pull/118
+* [@OutlawPlz](https://github.com/OutlawPlz) made their first contribution in https://github.com/laravel/wayfinder/pull/109
+* [@thaqebon](https://github.com/thaqebon) made their first contribution in https://github.com/laravel/wayfinder/pull/100
+* [@mrfade](https://github.com/mrfade) made their first contribution in https://github.com/laravel/wayfinder/pull/105
+
+**Full Changelog**: https://github.com/laravel/wayfinder/compare/v0.1.12...v0.1.13
 
 ## [v0.1.12](https://github.com/laravel/wayfinder/compare/v0.1.11...v0.1.12) - 2025-09-08
 

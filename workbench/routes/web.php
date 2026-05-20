@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AnonymousMiddlewareController;
+use App\Http\Controllers\AuditEntryController;
 use App\Http\Controllers\DisallowedMethodNameController;
 use App\Http\Controllers\DomainController;
 use App\Http\Controllers\InvokableController;
@@ -8,6 +9,7 @@ use App\Http\Controllers\InvokablePlusController;
 use App\Http\Controllers\KeyController;
 use App\Http\Controllers\ModelBindingController;
 use App\Http\Controllers\NamedInvokableController;
+use App\Http\Controllers\NavigationItemController;
 use App\Http\Controllers\Nested\NestedController;
 use App\Http\Controllers\OptionalController;
 use App\Http\Controllers\ParameterNameController;
@@ -15,6 +17,7 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\TwoRoutesSameActionController;
 use App\Http\Controllers\UrlDefaultsController;
 use App\Http\Middleware\UrlDefaultsMiddleware;
+use App\Prism\Prism\Http\Controllers\PrismChatController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -40,6 +43,10 @@ Route::get('/dashboard', function () {
     return 'Dashboard';
 })->name('dashboard');
 
+Route::get('/invalid-js-name', function () {
+    return 'Invalid JS name';
+})->name('invalid#js@name');
+
 Route::get('/', function () {
     return 'Home';
 })->name('home');
@@ -48,6 +55,7 @@ Route::post('/optional/{parameter?}', [OptionalController::class, 'optional'])->
 Route::post('/many-optional/{one?}/{two?}/{three?}', [OptionalController::class, 'manyOptional']);
 
 Route::get('/users/{user}', [ModelBindingController::class, 'show']);
+Route::get('/audit-entries/{audit_entry}', [AuditEntryController::class, 'show']);
 
 Route::middleware(UrlDefaultsMiddleware::class)->post('/with-defaults/{locale}', [UrlDefaultsController::class, 'onlyDefaults']);
 Route::middleware(UrlDefaultsMiddleware::class)->post('/with-defaults/{locale}/also/{timezone}', [UrlDefaultsController::class, 'mixedDefaults']);
@@ -67,6 +75,8 @@ Route::get('/nested/controller', [NestedController::class, 'nested']);
 Route::get('/nested/controller/child', [NestedController::class, 'child'])->name('nested.child');
 Route::get('/nested/controller/child/grandchild', [NestedController::class, 'grandchild'])->name('nested.child.grandchild');
 
+Route::get('/prism/chat', [PrismChatController::class, 'index']);
+
 Route::get('/two-routes-one-action-1', [TwoRoutesSameActionController::class, 'same']);
 Route::get('/two-routes-one-action-2', [TwoRoutesSameActionController::class, 'same']);
 
@@ -74,6 +84,7 @@ Route::get('/disallowed/delete', [DisallowedMethodNameController::class, 'delete
 Route::get('/disallowed/404', [DisallowedMethodNameController::class, '404'])->name('disallowed.404');
 Route::get('/disallowed/2fa', [DisallowedMethodNameController::class, '2fa'])->name('2fa.disallowed');
 Route::get('/disallowed/default', [DisallowedMethodNameController::class, 'default'])->name('default.login');
+Route::get('/navigation-items/{item}/options', [NavigationItemController::class, 'options']);
 
 Route::get('/anonymous-middleware', [AnonymousMiddlewareController::class, 'show']);
 
